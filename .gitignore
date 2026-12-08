@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+*.log
+.env
+.env.*
+build/
+android/.gradle/
+android/build/
+android/app/build/
+ios/Pods/
+ios/build/
+
+# Google OAuth client downloads must never be committed
+client_secret_*.json
+*client_secret*.json

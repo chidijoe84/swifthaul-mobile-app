@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SwiftHaul</string>
+    <!-- Replace with your Google Maps Android API key. Maps stay blank without it. -->
+    <string name="google_maps_api_key">AIzaSyCqIYEF566FdIwSRXOcoNlg5vSN3z9Cie8</string>
+</resources>
