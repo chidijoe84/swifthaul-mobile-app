@@ -14,6 +14,10 @@ export interface MobileUser {
   last_name: string;
   email: string;
   phone: string | null;
+  avatar_url?: string | null;
+  status?: string;
+  email_verified_at?: string | null;
+  phone_verified_at?: string | null;
   onboarding_status?: string;
   availability_status?: string;
   customerId?: number | null;
@@ -53,6 +57,7 @@ interface AuthState {
   startGoogleAuth: (mode: GoogleAuthMode) => Promise<void>;
   completeGoogleAuth: (code: string) => Promise<void>;
   setGoogleAuthError: (message: string | null) => void;
+  updateUser: (patch: Partial<MobileUser>) => void;
   logout: () => Promise<void>;
 }
 
@@ -165,6 +170,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
   },
   setGoogleAuthError: (message) => set({ googleError: message }),
+  updateUser: (patch) => set((state) => (state.user ? { user: { ...state.user, ...patch } } : {})),
   logout: async () => {
     await Promise.all([
       EncryptedStorage.removeItem('access_token'),

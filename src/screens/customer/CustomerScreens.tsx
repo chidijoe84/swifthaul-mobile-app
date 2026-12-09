@@ -348,6 +348,7 @@ export function BookDispatchScreen({ navigation, route }: any) {
   const [quoting, setQuoting] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<'wallet' | 'cod'>('wallet');
   const [error, setError] = useState<string | null>(null);
 
   const daySlots = useMemo(() => availableSlotsForDay(dayOffset), [dayOffset]);
@@ -393,6 +394,23 @@ export function BookDispatchScreen({ navigation, route }: any) {
       .catch(() => undefined);
   }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      apiClient
+        .get('/account/payment-methods')
+        .then((response) => {
+          if (!active) return;
+          const preferred = response.data?.data?.defaultPaymentMethod;
+          if (preferred === 'wallet' || preferred === 'cod') setPaymentMethod(preferred);
+        })
+        .catch(() => undefined);
+      return () => {
+        active = false;
+      };
+    }, [])
+  );
+
   const selectedSize = PACKAGE_SIZES.find((entry) => entry.value === packageSize) ?? PACKAGE_SIZES[0];
 
   const handleConfirm = async () => {
@@ -432,7 +450,7 @@ export function BookDispatchScreen({ navigation, route }: any) {
         dropoffAddress,
         dropoffLat: 6.6018,
         dropoffLng: 3.3515,
-        paymentMethod: 'wallet',
+        paymentMethod,
         ...(scheduledPickupAt ? { scheduledPickupAt } : {}),
       });
       const created = response.data?.data?.delivery ?? response.data?.data;
@@ -673,20 +691,27 @@ export function BookDispatchScreen({ navigation, route }: any) {
           </View>
         )}
 
-        <View style={styles.payRow}>
+        <Pressable
+          onPress={() => navigation.navigate('PaymentMethods')}
+          style={({ pressed }) => [styles.payRow, pressed && { opacity: 0.7 }]}
+        >
           <View style={styles.payIcon}>
-            <Icon name="wallet" size={20} color={colors.ink} />
+            <Icon name={paymentMethod === 'cod' ? 'card' : 'wallet'} size={20} color={colors.ink} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.payTitle}>SwiftHaul Wallet</Text>
+            <Text style={styles.payTitle}>
+              {paymentMethod === 'cod' ? 'Cash on delivery' : 'SwiftHaul Wallet'}
+            </Text>
             <Text style={styles.payMeta}>
-              {walletBalance === null ? 'Charged instantly' : `${money(walletBalance)} available`}
+              {paymentMethod === 'cod'
+                ? 'Pay the rider when your package arrives'
+                : walletBalance === null
+                ? 'Charged instantly'
+                : `${money(walletBalance)} available`}
             </Text>
           </View>
-          <View style={styles.payCheck}>
-            <Icon name="check" size={14} color={colors.ink} />
-          </View>
-        </View>
+          <Text style={styles.payChange}>Change</Text>
+        </Pressable>
 
         {error ? <Text style={styles.errorText}>{error}</Text> : null}
         <View style={{ height: 120 }} />
@@ -704,7 +729,9 @@ export function BookDispatchScreen({ navigation, route }: any) {
           loading={quoting || confirming}
           onPress={quote ? handleConfirm : () => void requestQuote()}
         />
-        <Text style={styles.footerNote}>Upfront price · No hidden fees · Pay from wallet</Text>
+        <Text style={styles.footerNote}>
+          Upfront price · No hidden fees · {paymentMethod === 'cod' ? 'Pay on delivery' : 'Pay from wallet'}
+        </Text>
       </View>
     </View>
   );
@@ -1253,9 +1280,6 @@ export function CustomerAccountScreen({ navigation }: any) {
   const logout = useAuthStore((s) => s.logout);
   const insets = useSafeAreaInsets();
 
-  const comingSoon = (title: string) =>
-    Alert.alert(title, 'This section is coming soon to the mobile app.');
-
   const confirmLogout = () => {
     Alert.alert('Sign out', 'You will need to sign in again to send or track deliveries.', [
       { text: 'Cancel', style: 'cancel' },
@@ -1290,19 +1314,19 @@ export function CustomerAccountScreen({ navigation }: any) {
             icon="user"
             label="Personal information"
             sublabel="Name, phone and email"
-            onPress={() => comingSoon('Personal information')}
+            onPress={() => navigation.navigate('PersonalInfo')}
           />
           <MenuItemRow
             icon="pin"
             label="Saved addresses"
             sublabel="Pickup and drop-off shortcuts"
-            onPress={() => comingSoon('Saved addresses')}
+            onPress={() => navigation.navigate('SavedAddresses')}
           />
           <MenuItemRow
             icon="card"
             label="Payment methods"
-            sublabel="SwiftHaul wallet"
-            onPress={() => comingSoon('Payment methods')}
+            sublabel="Wallet, cash and top-ups"
+            onPress={() => navigation.navigate('PaymentMethods')}
           />
           <MenuItemRow
             icon="bell"
@@ -1314,7 +1338,7 @@ export function CustomerAccountScreen({ navigation }: any) {
             icon="chat"
             label="Help & support"
             sublabel="We reply in minutes"
-            onPress={() => comingSoon('Help & support')}
+            onPress={() => navigation.navigate('HelpSupport')}
             last
           />
         </View>
@@ -1914,13 +1938,11 @@ const styles = StyleSheet.create({
     color: colors.gray500,
     marginTop: 2,
   },
-  payCheck: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: colors.green,
-    alignItems: 'center',
-    justifyContent: 'center',
+  payChange: {
+    fontSize: 11,
+    fontWeight: '800',
+    color: colors.greenDark,
+    marginLeft: 8,
   },
   errorText: {
     fontSize: 13,

@@ -1118,9 +1118,6 @@ export function RiderAccountScreen({ navigation }: any) {
       .catch(() => undefined);
   }, []);
 
-  const comingSoon = (title: string) =>
-    Alert.alert(title, 'This section is coming soon to the mobile app.');
-
   const ratingValue = Number(profile?.rating ?? profile?.average_rating);
   const ratingLabel = Number.isFinite(ratingValue) && ratingValue > 0 ? ratingValue.toFixed(1) : '—';
   const statusLabel =
@@ -1167,17 +1164,43 @@ export function RiderAccountScreen({ navigation }: any) {
         </View>
 
         <View style={styles.menuCard}>
-          <MenuRow icon="user" label="Personal details" sublabel="Name, phone and email" onPress={() => comingSoon('Personal details')} />
-          <MenuRow icon="box" label="Vehicle details" sublabel="Bike, plate number and capacity" onPress={() => comingSoon('Vehicle details')} />
-          <MenuRow icon="card" label="Documents" sublabel="Licence, insurance and verification" onPress={() => comingSoon('Documents')} />
-          <MenuRow icon="wallet" label="Bank account" sublabel="Where your earnings are paid" onPress={() => comingSoon('Bank account')} />
+          <MenuRow
+            icon="user"
+            label="Personal details"
+            sublabel="Name, phone and email"
+            onPress={() => navigation.navigate('PersonalInfo')}
+          />
+          <MenuRow
+            icon="bike"
+            label="Vehicle details"
+            sublabel="Bike, plate number and capacity"
+            onPress={() => navigation.navigate('RiderVehicle')}
+          />
+          <MenuRow
+            icon="card"
+            label="Documents"
+            sublabel="Licence, insurance and verification"
+            onPress={() => navigation.navigate('RiderDocuments')}
+          />
+          <MenuRow
+            icon="wallet"
+            label="Bank account"
+            sublabel="Where your earnings are paid"
+            onPress={() => navigation.navigate('RiderBank')}
+          />
           <MenuRow
             icon="bell"
             label="Notifications"
             sublabel="Delivery requests and status updates"
             onPress={() => navigation.navigate('Notifications', { role: 'rider' })}
           />
-          <MenuRow icon="chat" label="Help & support" sublabel="We reply in minutes" onPress={() => comingSoon('Help & support')} last />
+          <MenuRow
+            icon="chat"
+            label="Help & support"
+            sublabel="We reply in minutes"
+            onPress={() => navigation.navigate('HelpSupport')}
+            last
+          />
         </View>
 
         <Button

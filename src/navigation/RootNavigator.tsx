@@ -29,6 +29,15 @@ import { AuthRegisterScreen } from '../screens/auth/AuthRegisterScreen';
 import { NotificationsScreen } from '../screens/common/NotificationsScreen';
 import { ChatScreen } from '../screens/common/ChatScreen';
 import { WalletTopUpScreen } from '../screens/customer/WalletTopUpScreen';
+import { ChangePasswordScreen, PersonalInfoScreen } from '../screens/account/PersonalInfoScreen';
+import { AddressFormScreen, SavedAddressesScreen } from '../screens/account/AddressScreens';
+import { PaymentMethodsScreen } from '../screens/account/PaymentMethodsScreen';
+import { HelpSupportScreen, SupportTicketScreen } from '../screens/account/SupportScreens';
+import {
+  RiderBankScreen,
+  RiderDocumentsScreen,
+  RiderVehicleScreen,
+} from '../screens/account/RiderAccountScreens';
 import { googleAuthErrorMessage, parseGoogleRedirect } from '../utils/googleAuth';
 
 const Stack = createNativeStackNavigator();
@@ -210,6 +219,13 @@ export function RootNavigator() {
             <Stack.Screen name="BookDispatch" component={BookDispatchScreen} />
             <Stack.Screen name="LiveTrack" component={LiveTrackScreen} />
             <Stack.Screen name="WalletTopUp" component={WalletTopUpScreen} />
+            <Stack.Screen name="PersonalInfo" component={PersonalInfoScreen} />
+            <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+            <Stack.Screen name="SavedAddresses" component={SavedAddressesScreen} />
+            <Stack.Screen name="AddressForm" component={AddressFormScreen} />
+            <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} />
+            <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+            <Stack.Screen name="SupportTicket" component={SupportTicketScreen} />
             <Stack.Screen name="Notifications" component={NotificationsScreen} />
             <Stack.Screen name="Chat" component={ChatScreen} />
           </>
@@ -218,6 +234,13 @@ export function RootNavigator() {
             <Stack.Screen name="RiderTabs" component={RiderTabs} />
             <Stack.Screen name="ActiveDelivery" component={ActiveDeliveryScreen} />
             <Stack.Screen name="ProofOfDelivery" component={ProofOfDeliveryScreen} />
+            <Stack.Screen name="PersonalInfo" component={PersonalInfoScreen} />
+            <Stack.Screen name="ChangePassword" component={ChangePasswordScreen} />
+            <Stack.Screen name="RiderVehicle" component={RiderVehicleScreen} />
+            <Stack.Screen name="RiderDocuments" component={RiderDocumentsScreen} />
+            <Stack.Screen name="RiderBank" component={RiderBankScreen} />
+            <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
+            <Stack.Screen name="SupportTicket" component={SupportTicketScreen} />
             <Stack.Screen name="Notifications" component={NotificationsScreen} />
             <Stack.Screen name="Chat" component={ChatScreen} />
           </>
