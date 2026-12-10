@@ -42,6 +42,8 @@ apiClient.interceptors.response.use(
       original?.url?.includes('/auth/login') ||
       original?.url?.includes('/auth/register/') ||
       original?.url?.includes('/auth/google/') ||
+      original?.url?.includes('/auth/forgot-password') ||
+      original?.url?.includes('/auth/reset-password') ||
       original?.url?.includes('/auth/refresh');
     if (error.response?.status !== 401 || !original || original._retry || isAuthRequest) {
       return Promise.reject(error);

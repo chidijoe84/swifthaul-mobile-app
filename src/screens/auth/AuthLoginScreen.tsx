@@ -114,7 +114,18 @@ export function AuthLoginScreen({ navigation }: any) {
               textContentType="username"
             />
 
-            <Text style={[fieldLabel, { marginTop: 16 }]}>Password</Text>
+            <View style={styles.passwordLabelRow}>
+              <Text style={fieldLabel}>Password</Text>
+              <Pressable
+                hitSlop={8}
+                onPress={() => {
+                  setGoogleAuthError(null);
+                  navigation.navigate('ForgotPassword');
+                }}
+              >
+                <Text style={styles.forgotText}>Forgot password?</Text>
+              </Pressable>
+            </View>
             <View style={styles.passwordRow}>
               <TextInput
                 style={styles.passwordInput}
@@ -298,6 +309,17 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: colors.ink,
     marginTop: 8,
+  },
+  passwordLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 16,
+  },
+  forgotText: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: colors.greenDark,
   },
   passwordRow: {
     backgroundColor: colors.gray100,

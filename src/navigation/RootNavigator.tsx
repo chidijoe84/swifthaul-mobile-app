@@ -26,6 +26,7 @@ import {
 import { AuthLoginScreen } from '../screens/auth/AuthLoginScreen';
 import { AuthRoleSelectScreen } from '../screens/auth/AuthRoleSelectScreen';
 import { AuthRegisterScreen } from '../screens/auth/AuthRegisterScreen';
+import { ForgotPasswordScreen, ResetPasswordScreen } from '../screens/auth/PasswordResetScreens';
 import { NotificationsScreen } from '../screens/common/NotificationsScreen';
 import { ChatScreen } from '../screens/common/ChatScreen';
 import { WalletTopUpScreen } from '../screens/customer/WalletTopUpScreen';
@@ -33,6 +34,8 @@ import { ChangePasswordScreen, PersonalInfoScreen } from '../screens/account/Per
 import { AddressFormScreen, SavedAddressesScreen } from '../screens/account/AddressScreens';
 import { PaymentMethodsScreen } from '../screens/account/PaymentMethodsScreen';
 import { HelpSupportScreen, SupportTicketScreen } from '../screens/account/SupportScreens';
+import { LegalScreen } from '../screens/account/LegalScreen';
+import { DeleteAccountScreen } from '../screens/account/DeleteAccountScreen';
 import {
   RiderBankScreen,
   RiderDocumentsScreen,
@@ -212,6 +215,8 @@ export function RootNavigator() {
             <Stack.Screen name="Login" component={AuthLoginScreen} />
             <Stack.Screen name="RegisterRole" component={AuthRoleSelectScreen} />
             <Stack.Screen name="Register" component={AuthRegisterScreen} />
+            <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
+            <Stack.Screen name="ResetPassword" component={ResetPasswordScreen} />
           </>
         ) : user.user_type === 'customer' ? (
           <>
@@ -226,6 +231,8 @@ export function RootNavigator() {
             <Stack.Screen name="PaymentMethods" component={PaymentMethodsScreen} />
             <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
             <Stack.Screen name="SupportTicket" component={SupportTicketScreen} />
+            <Stack.Screen name="Legal" component={LegalScreen} />
+            <Stack.Screen name="DeleteAccount" component={DeleteAccountScreen} />
             <Stack.Screen name="Notifications" component={NotificationsScreen} />
             <Stack.Screen name="Chat" component={ChatScreen} />
           </>
@@ -241,6 +248,8 @@ export function RootNavigator() {
             <Stack.Screen name="RiderBank" component={RiderBankScreen} />
             <Stack.Screen name="HelpSupport" component={HelpSupportScreen} />
             <Stack.Screen name="SupportTicket" component={SupportTicketScreen} />
+            <Stack.Screen name="Legal" component={LegalScreen} />
+            <Stack.Screen name="DeleteAccount" component={DeleteAccountScreen} />
             <Stack.Screen name="Notifications" component={NotificationsScreen} />
             <Stack.Screen name="Chat" component={ChatScreen} />
           </>

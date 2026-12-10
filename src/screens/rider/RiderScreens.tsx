@@ -1199,6 +1199,25 @@ export function RiderAccountScreen({ navigation }: any) {
             label="Help & support"
             sublabel="We reply in minutes"
             onPress={() => navigation.navigate('HelpSupport')}
+          />
+          <MenuRow
+            icon="settings"
+            label="Privacy policy"
+            sublabel="How we handle your data"
+            onPress={() => navigation.navigate('Legal', { document: 'privacy' })}
+          />
+          <MenuRow
+            icon="card"
+            label="Terms & conditions"
+            sublabel="The rules for using SwiftHaul"
+            onPress={() => navigation.navigate('Legal', { document: 'terms' })}
+          />
+          <MenuRow
+            icon="close"
+            label="Delete account"
+            sublabel="Permanently remove your profile"
+            danger
+            onPress={() => navigation.navigate('DeleteAccount')}
             last
           />
         </View>
@@ -1223,23 +1242,25 @@ function MenuRow({
   sublabel,
   onPress,
   last,
+  danger,
 }: {
   icon: IconName;
   label: string;
   sublabel: string;
   onPress: () => void;
   last?: boolean;
+  danger?: boolean;
 }) {
   return (
     <Pressable
       onPress={onPress}
       style={({ pressed }) => [styles.menuRow, !last && styles.menuRowBorder, pressed && { opacity: 0.6 }]}
     >
-      <View style={styles.menuIcon}>
-        <Icon name={icon} size={19} color={colors.ink} />
+      <View style={[styles.menuIcon, danger && { backgroundColor: colors.redSoft }]}>
+        <Icon name={icon} size={19} color={danger ? colors.red : colors.ink} />
       </View>
       <View style={{ flex: 1 }}>
-        <Text style={styles.menuLabel}>{label}</Text>
+        <Text style={[styles.menuLabel, danger && { color: colors.red }]}>{label}</Text>
         <Text style={styles.menuSublabel}>{sublabel}</Text>
       </View>
       <Icon name="chevronRight" size={18} color={colors.gray400} />
